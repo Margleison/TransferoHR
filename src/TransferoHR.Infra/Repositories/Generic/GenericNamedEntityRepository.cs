@@ -17,12 +17,12 @@ public class GenericNamedEntityRepository<TEntity, TNamedParams> : GenericEntity
         _include = null;
     }
 
-    public virtual Task<TEntity> GetByNameAndOwner(Guid ownerId, string name, Guid? excId = null)
+    public virtual Task<TEntity?> GetByNameAndOwner(Guid ownerId, string name, Guid? excId = null)
     {
-        return null;
+        return Task.FromResult<TEntity?>(null);
     }
 
-    public async Task<TEntity> GetByName(string name, Guid? excId = null)
+    public async Task<TEntity?> GetByName(string name, Guid? excId = null)
     {
         Expression<Func<TEntity, bool>> filter;
         if (excId == null)

@@ -8,6 +8,6 @@ public interface IGenericNamedEntityRepository<T, TParams> : IGenericEntityRepos
     where T : GenericNamedEntity
     where TParams : NamedParams
 {
-    Task<T>? GetByName(string name, Guid? excId);
-    Task<T>? GetByNameAndOwner(Guid ownerId, string name, Guid? excId);
+    Task<T?> GetByName(string name, Guid? excId);
+    Task<T?> GetByNameAndOwner(Guid ownerId, string name, Guid? excId);
 }

@@ -19,8 +19,6 @@ namespace TransferoHR.WebApi.Controllers
     {
         protected readonly GenericService<TEntity, TParams, TGetModel> _service;
         private readonly IMapper _mapper;
-        private JobLevelService service;
-        private IMapper mapper;
 
         public GenericController(GenericService<TEntity, TParams, TGetModel> service, IMapper mapper)
         {

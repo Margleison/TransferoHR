@@ -21,7 +21,7 @@ public class GenericEntityRepository<TEntity, TParams> : IGenericEntityRepositor
         _include = null;
     }
 
-    public async Task<TEntity> GetAsync(Guid id)
+    public async Task<TEntity?> GetAsync(Guid id)
     {
         IQueryable<TEntity> query = Context.Set<TEntity>();
 
@@ -55,7 +55,7 @@ public class GenericEntityRepository<TEntity, TParams> : IGenericEntityRepositor
         return await query.Skip((pageNumber - 1) * pageSize).Take(pageSize).ToListAsync();
     }
 
-    protected async Task<TEntity> FirstAsync(Expression<Func<TEntity, bool>> filter) {
+    protected async Task<TEntity?> FirstAsync(Expression<Func<TEntity, bool>> filter) {
 
         IQueryable<TEntity> query = Context.Set<TEntity>();
         query = query.Where(filter);
